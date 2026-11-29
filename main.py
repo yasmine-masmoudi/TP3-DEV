@@ -60,3 +60,12 @@ def remove_item(id: int):
         return {"error": "Élément introuvable"}
     del items[id]
     return {"message": f"Élément {id} supprimé"}
+
+# Soustraction (nouvelle fonctionnalité)
+@app.get("/soustraction")
+def soustraction(a: int, b: int):
+    return {
+        "result a-b=": a - b,
+        "developer": "Dev1"
+    }
+
