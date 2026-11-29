@@ -24,4 +24,11 @@ jobs:
 
       - name: Run unit tests
         run: |
-          python -m pytest -v
+          python -m pytest -v --junitxml=report.xml
+
+      - name: Upload JUnit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit-report
+          path: report.xml
