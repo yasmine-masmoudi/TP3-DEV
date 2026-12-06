@@ -1,8 +1,11 @@
 
 from fastapi import FastAPI
 import socket
+from prometheus_fastapi_instrumentator import Instrumentator
+
 
 app = FastAPI()
+Instrumentator().instrument(app).expose(app)
 
 items = {
     1: {"name": "Produit A"},
